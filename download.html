@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Downloads | Cipher Health Analytics</title>
+<meta name="description" content="Download the Cipher desktop tool for Mac and Windows. For Cipher clients.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="128x128" href="/assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+
+<style>
+  /* ---------- page-local styles: client download gate (built on the shared system) */
+  .gate{max-width:560px;border:1px solid var(--line);padding:40px;}
+  .gate h2{font-size:24px;margin-bottom:8px;}
+  .gate p.hint{font-size:15px;margin-bottom:22px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13.5px;color:var(--gray);margin-bottom:7px;}
+  .field input{width:100%;border:1px solid var(--line);padding:12px 13px;font:inherit;font-size:15.5px;color:var(--navy);background:#fff;}
+  .field input:focus{outline:2px solid var(--amber);border-color:transparent;}
+  .gate .btn{width:100%;text-align:center;border:0;cursor:pointer;}
+  .gate .btn[disabled]{opacity:.6;cursor:default;}
+  .gate-err{margin-top:14px;font-size:14px;color:#B42318;min-height:1.4em;}
+  .dl{display:none;}
+  .dl.open{display:block;}
+  .dl-ver{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:18px;}
+  .dl-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:560px){.dl-row{grid-template-columns:1fr;}}
+  .dl-row .btn{width:100%;text-align:center;}
+  .dl-help{margin-top:22px;font-size:14px;color:var(--gray);}
+  .dl-help a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="/" aria-label="Cipher"><img src="assets/cipher-wordmark.png" alt="Cipher" style="height:52px;display:block;"></a>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/#autokey">The Product</a>
+      <a href="/#serve">Who We Serve</a>
+      <a href="/team">The Team</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-proto" href="/demo">See Cipher in Action</a>
+      <a class="nav-cta" href="#demo">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-dark hero-sub">
+  <div class="wrap">
+    <div class="eyebrow-mono">For Cipher Clients</div>
+    <h1 class="hero-title">Download the <img src="assets/cipher-wordmark.png" alt="Cipher" class="inline-wordmark"> tool</h1>
+    <p class="sub">Enter the password your Cipher team gave you to download the desktop tool for Mac or Windows.</p>
+  </div>
+</header>
+
+<section id="downloads">
+  <div class="wrap">
+    <div class="gate" id="gate">
+      <form id="gateForm" novalidate>
+        <h2>Client access</h2>
+        <p class="hint">This page is for Cipher clients. If you don’t have the password, contact your Cipher team.</p>
+        <div class="field">
+          <label for="pw">Password</label>
+          <input id="pw" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-amber" type="submit" id="gateBtn">Unlock downloads&nbsp;&nbsp;→</button>
+        <div class="gate-err" id="gateErr" role="alert" aria-live="polite"></div>
+      </form>
+
+      <div class="dl" id="dl">
+        <div class="dl-ver" id="dlVer"></div>
+        <div class="dl-row">
+          <a class="btn btn-navy" id="dlMac" href="#" rel="noopener">Download for Mac</a>
+          <a class="btn btn-navy" id="dlWin" href="#" rel="noopener">Download for Windows</a>
+        </div>
+        <p class="dl-help">Trouble installing? Email <a href="mailto:support@cipherhealthanalytics.com">support@cipherhealthanalytics.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="assets/cipher-mark.png" alt="Cipher" class="foot-mark">
+      <div class="foot-tag">Healthcare Analytics · Turning claims data into decisions.</div>
+      <a href="mailto:info@cipherhealthanalytics.com" style="margin-top:12px;">info@cipherhealthanalytics.com</a>
+    </div>
+    <div>
+      <a href="/#autokey">The Product</a>
+      <a href="/#serve">Who We Serve</a>
+      <a href="/team">The Team</a>
+    </div>
+    <div>
+      <a href="/contact">Contact</a>
+      <a href="/demo">See Cipher in Action</a>
+      <a href="#demo">Book a Demo</a>
+    </div>
+  </div>
+</footer>
+
+<div class="dscrim" id="dscrim" onclick="closeDemo()"></div>
+<div class="dmodal" id="dmodal" role="dialog" aria-label="Book a demo">
+  <div class="dhead"><span>BOOK A DEMO</span><button class="dx" onclick="closeDemo()" aria-label="Close">×</button></div>
+  <div class="dbody">
+    <a class="btn btn-navy dwide" href="https://calendar.app.google/orMtDRpkcFJMM4xY7" target="_blank" rel="noopener">Book a meeting&nbsp;&nbsp;→</a>
+    <div class="dor"><span>or</span></div>
+    <label class="dlbl" for="demoMsg">Send us a note</label>
+    <textarea id="demoMsg" placeholder="Tell us about your plan, your book, or what you'd like to see…"></textarea>
+    <a class="btn btn-amber dwide" href="#" id="demoSend">Send email&nbsp;&nbsp;→</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  function openDemo(e){ e.preventDefault(); var t = e.currentTarget && e.currentTarget.getAttribute && e.currentTarget.getAttribute('data-dtitle'); document.querySelector('#dmodal .dhead span').textContent = t || 'BOOK A DEMO'; document.getElementById('dscrim').classList.add('open'); document.getElementById('dmodal').classList.add('open'); }
+  window.closeDemo = function(){ document.getElementById('dscrim').classList.remove('open'); document.getElementById('dmodal').classList.remove('open'); };
+  document.querySelectorAll('a[href="#demo"]').forEach(function(a){ a.addEventListener('click', openDemo); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDemo(); });
+  var nb=document.querySelector('.nav-burger'), nl=document.getElementById('navLinks');
+  if(nb&&nl){
+    nb.addEventListener('click', function(){ var o=nl.classList.toggle('open'); nb.setAttribute('aria-expanded', o?'true':'false'); });
+    nl.addEventListener('click', function(e){ var t=e.target.closest&&e.target.closest('a'); if(t){ nl.classList.remove('open'); nb.setAttribute('aria-expanded','false'); } });
+  }
+  document.getElementById('demoSend').addEventListener('click', function(e){
+    e.preventDefault();
+    var t = document.getElementById('demoMsg').value.trim();
+    location.href = 'mailto:info@cipherhealthanalytics.com?subject=' + encodeURIComponent('Demo request — Cipher') + (t ? '&body=' + encodeURIComponent(t) : '');
+  });
+})();
+</script>
+<script>
+(function(){
+  var form = document.getElementById('gateForm'), btn = document.getElementById('gateBtn'),
+      err = document.getElementById('gateErr'), pw = document.getElementById('pw'),
+      dl = document.getElementById('dl');
+  function show(d){
+    form.style.display = 'none'; dl.classList.add('open');
+    document.getElementById('dlMac').href = d.mac.url;
+    document.getElementById('dlWin').href = d.windows.url;
+    document.getElementById('dlVer').textContent = d.version ? 'Version ' + d.version : 'Current release';
+  }
+  // remembered for this browser tab only — closing the tab asks for the password again
+  try { var saved = sessionStorage.getItem('cipherDl'); if (saved) show(JSON.parse(saved)); } catch(e){}
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); err.textContent = ''; btn.disabled = true;
+    fetch('/api/download', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ password: pw.value }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }); })
+      .then(function(res){
+        if (res.ok) { try { sessionStorage.setItem('cipherDl', JSON.stringify(res.d)); } catch(e){} show(res.d); }
+        else { err.textContent = (res.d && res.d.error) || 'Something went wrong. Please try again.'; pw.select(); }
+      })
+      .catch(function(){ err.textContent = 'Couldn’t reach the server. Check your connection and try again.'; })
+      .finally(function(){ btn.disabled = false; });
+  });
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("5NRP9H7R59O1");</script>
+<script defer src="/bot-widget.js"></script>
+</body>
+</html>
