@@ -70,6 +70,6 @@ Every client archetype converges on the same end state — data in your environm
 - Website: cipherhealthanalytics.com. Interactive demo at /demo: enter a member population, industry age profile, and sex mix to see expected cancer cases (SEER-based, the same analysis that runs in Cipher) plus a screening-adequacy section using USPSTF eligibility windows and published under-65 commercial screening benchmarks (NCQA HEDIS, CDC NHIS/BRFSS).
 - Book a 30-minute meeting: https://calendar.app.google/orMtDRpkcFJMM4xY7 (no obligation; bring your CFO or your toughest client).
 - Support: support@cipherhealthanalytics.com · Security / vulnerability reports: security@cipherhealthanalytics.com · General: info@cipherhealthanalytics.com.
-- Trust center documents (security overview, data-handling practices, SOC 2 status) can be requested from the Contact page.
-- Compliance status: SOC 2 Type II is in progress. (Never describe SOC 2 as a "certification" or claim it is complete.)
+- Trust center documents (security overview, data-handling practices, SOC 2 Type I report) can be requested from the Contact page.
+- Compliance status: Cipher has completed a SOC 2 Type I audit; a SOC 2 Type II audit is in progress. (SOC 2 is an audit/attestation — never call it a "certification," never say Cipher is "SOC 2 certified," and never claim Type II is complete.)
 - Cipher works where your data lives; there is no pricing published — pricing is discussed in a demo conversation.

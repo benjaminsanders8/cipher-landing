@@ -57,6 +57,9 @@
   @media(prefers-reduced-motion:reduce){.status-dot::after{animation:none;}}
   /* dark-band content overrides for this page */
   .dark .sec-body{color:rgba(255,255,255,.74);}
+  .trust-row{display:flex;align-items:center;gap:48px;}
+  .trust-badge{width:118px;height:auto;flex-shrink:0;display:block;}
+  @media(max-width:640px){.trust-row{flex-direction:column;align-items:flex-start;gap:26px;}}
   .dark .cval{color:#fff;}
   .dark .cval a{color:#fff;}
   @media(max-width:860px){
@@ -204,8 +207,13 @@
       <h2 class="sec-title">Security &amp; compliance documentation.</h2>
       <div class="sec-rule"></div>
     </div>
-    <p class="sec-body">Evaluating Cipher, or running a vendor security review? Request our trust center documents — security overview, data-handling and privacy practices, and our current SOC 2 status — and we'll follow up with the relevant materials.</p>
-    <a class="btn btn-amber" href="#trust">Request documents&nbsp;&nbsp;→</a>
+    <div class="trust-row">
+      <img src="assets/soc2-type1-badge.svg" alt="SOC 2 Type I — Thoropass" class="trust-badge">
+      <div>
+        <p class="sec-body">Cipher has completed a SOC 2 Type I audit, and a SOC 2 Type II audit is underway. Evaluating Cipher, or running a vendor security review? Request our trust center documents — security overview, data-handling and privacy practices, and our SOC 2 Type I report — and we'll follow up with the relevant materials.</p>
+        <a class="btn btn-amber" href="#trust">Request documents&nbsp;&nbsp;→</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -215,6 +223,7 @@
       <img src="assets/cipher-mark.png" alt="Cipher" class="foot-mark">
       <div class="foot-tag">Healthcare Analytics · Turning claims data into decisions.</div>
       <a href="mailto:info@cipherhealthanalytics.com" style="margin-top:12px;">info@cipherhealthanalytics.com</a>
+      <a class="foot-soc" href="/contact#trust-center" aria-label="SOC 2 Type I audit completed — trust center"><img src="assets/soc2-type1-badge.svg" alt="SOC 2 Type I — Thoropass"></a>
     </div>
     <div>
       <a href="/#autokey">The Product</a>
@@ -251,7 +260,7 @@
     <label class="dlbl" for="trustEmail">Work email</label>
     <input id="trustEmail" type="email" autocomplete="email" placeholder="jane@acme.com">
     <label class="dlbl" for="trustMsg">What do you need?</label>
-    <textarea id="trustMsg" placeholder="e.g. security overview, DPA, SOC 2 status, subprocessor list"></textarea>
+    <textarea id="trustMsg" placeholder="e.g. security overview, DPA, SOC 2 Type I report, subprocessor list"></textarea>
     <a class="btn btn-amber dwide" href="#" id="trustSend">Send request&nbsp;&nbsp;→</a>
   </div>
 </div>
