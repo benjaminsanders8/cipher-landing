@@ -600,6 +600,13 @@
 - Uneven cuts imply uneven responses — premiums, cost sharing, supplemental benefits, and market exits — and the analysis uses pre-implementation data with an imperfect coding-intensity measure.
 - Employer angle: Carriers absorbing large MA revenue cuts have an incentive to recover margin across their book, so employers with those carriers should watch commercial ASO fees, trend assumptions, and network pricing for spillover pressure.
 
+### Are Hospital Acquisitions of Physician Practices Anticompetitive? (NBER Working Paper 2025)
+- Using a machine-learning-built dataset of 276 physician-practice integrations by 66 hospitals (deals from 2008 to 2016) matched to one large national commercial insurer's claims, the authors tracked childbirth prices against similar non-integrating providers; the paper is a working paper not yet peer reviewed.
+- In the two years after integration, hospital delivery prices rose 3.3% (about $475 per delivery) and physician prices rose 15.1% (about $502 per delivery) — roughly 7% in the deal year and about 14% in each of the next two years, with flat prices in the two years before.
+- Quality measures showed no discernible improvement, and NBER's digest notes cesarean rates rose 4.5% to 8.0%; prices for the hospital's already-employed physicians in the same specialty also rose about 9%, pointing to bargaining power rather than any change in care.
+- The authors judge the price effect comparable to hospital-to-hospital mergers, yet almost all of these deals fell below Hart-Scott-Rodino reporting thresholds; the backdrop is hospital employment of US physicians rising from 27.5% to 47.2% between 2008 and 2016.
+- Employer angle: When a hospital system absorbs independent practices in your market, expect professional fees to climb without a matching quality gain and the plan's bargaining position to weaken — so who owns local physician practices is a cost driver worth tracking in its own right.
+
 ## Pharmacy, PBMs & Specialty Drugs
 
 ### A Descriptive Survey of Patient Experiences and Access to Specialty Medicines With Alternative Funding Programs (Journal of Managed Care & Specialty Pharmacy 2024)
