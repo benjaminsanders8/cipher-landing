@@ -62,7 +62,7 @@
 
 <div class="demo-band">
   <p class="sim-note">Illustrative estimates from one de-identified sample population. Each provider's figure reflects that population's mix of services, where its members live, and what it pays today, so the same contract will show different savings for another plan. These figures compare price only and are not a rating of any provider.</p>
-  <iframe id="simFrame" src="/direct-contract-simulator" title="Direct contract savings simulator"></iframe>
+  <iframe id="simFrame" src="/direct-contract-simulator" title="Direct Contract Savings Simulator"></iframe>
 </div>
 
 <footer>
@@ -179,11 +179,39 @@
       '}';
     d.head.appendChild(st);
   }
+  /* Page name and source footnote. The simulator file is kept exactly as
+     delivered, so the wrapper sets these in the frame once it has loaded: the
+     heading drops the contract source from the name, and the source moves to
+     a footnote at the end of the page. Both sit in the static part of the
+     page, which the simulator never redraws. */
+  var NAME = 'Direct Contract Savings Simulator';
+  var SOURCE_NOTE = 'Source of contracts: Cost Plus Wellness.';
+  function nameAndSource(d){
+    var h = d.querySelector('.page-title');
+    if(h) h.textContent = NAME;
+    d.title = NAME;
+    var inner = d.querySelector('.page-inner');
+    if(inner && !d.getElementById('cipher-source-note')){
+      var p = d.createElement('p');
+      p.id = 'cipher-source-note';
+      p.className = 'caption';
+      p.style.cssText = 'margin:36px 0 0;padding-top:14px;border-top:1px solid var(--border);max-width:none;';
+      p.textContent = SOURCE_NOTE;
+      inner.appendChild(p);
+    }
+  }
+  /* Keep the frame out of sight until the name is set, so the old heading never
+     shows for a moment; the timer shows it anyway if loading goes wrong. */
+  f.style.visibility = 'hidden';
+  function show(){ f.style.visibility = ''; }
+  setTimeout(show, 4000);
   function ready(){
     var d;
-    try{ d = f.contentDocument; }catch(e){ return; }
-    if(!d || !d.body || wired === d) return;
+    try{ d = f.contentDocument; }catch(e){ show(); return; }
+    if(!d || !d.body || wired === d){ show(); return; }
     wired = d;
+    try{ nameAndSource(d); }catch(e){}
+    show();
     phoneStyles(d);
     size();
     try{
