@@ -84,7 +84,13 @@
       <a href="#serve">Who We Serve</a>
       <a href="/team">The Team</a>
       <a href="/contact">Contact</a>
-      <a class="nav-proto" href="/demo">See Cipher in Action</a>
+      <div class="nav-dd">
+        <button class="nav-proto nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">See Cipher in Action<span class="nav-dd-caret" aria-hidden="true"></span></button>
+        <div class="nav-dd-menu">
+          <a href="/demo">Cancer case estimator</a>
+          <a href="/direct-contract-savings">Direct contract savings simulator</a>
+        </div>
+      </div>
       <a class="nav-cta" href="#demo">Book a Demo</a>
     </div>
   </div>
@@ -261,7 +267,8 @@
     </div>
     <div>
       <a href="/contact">Contact</a>
-      <a href="/demo">See Cipher in Action</a>
+      <a href="/demo">Cancer case estimator</a>
+      <a href="/direct-contract-savings">Direct contract savings simulator</a>
       <a href="#demo">Book a Demo</a>
     </div>
   </div>
@@ -415,6 +422,7 @@
   update();
 })();
 </script>
+<script defer src="/site-nav.js"></script>
 <script defer src="/bot-widget.js"></script>
 </body>
 </html>

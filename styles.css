@@ -56,6 +56,34 @@ nav{position:sticky;top:0;background:var(--navy);border-bottom:1px solid rgba(25
 .nav-cta:hover{filter:brightness(.92);}
 .nav-proto{border:1.5px solid var(--amber);color:var(--amber) !important;padding:9.5px 18.5px;font-weight:700;}
 .nav-proto:hover{background:rgba(217,119,6,.16);}
+/* "See Cipher in Action" drop-down (site-nav.js adds click, Escape, click-outside) */
+.nav-dd{position:relative;}
+.nav-dd-btn{background:none;font-family:var(--sans);font-size:15px;line-height:1.6;cursor:pointer;display:inline-flex;align-items:center;gap:9px;}
+.nav-dd-caret{width:0;height:0;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:5.5px solid var(--amber);}
+.nav-dd-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;min-width:270px;background:var(--navy-deep);border:1px solid rgba(217,119,6,.6);box-shadow:0 18px 40px rgba(20,31,56,.45);padding:6px 0;z-index:20;}
+.nav-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;} /* bridges the gap so hover holds */
+.nav-dd.open .nav-dd-menu{display:block;}
+@media(hover:hover){.nav-dd:hover .nav-dd-menu{display:block;}}
+.nav-links .nav-dd-menu a{display:block;padding:12px 18px;font-size:14.5px;white-space:nowrap;}
+.nav-links .nav-dd-menu a:hover{background:rgba(255,255,255,.08);text-decoration:none;}
+/* between the phone menu and full desktop the nav is tight: keep every item on
+   one line and give back width in steps rather than letting labels wrap */
+.nav-links a,.nav-dd-btn{white-space:nowrap;}
+@media(min-width:841px) and (max-width:1180px){
+  .nav-links{gap:18px;}
+  .nav-links a,.nav-dd-btn{font-size:14px;}
+  .nav-proto{padding:8px 13px;}
+  .nav-cta{padding:9.5px 15px;}
+  .wordmark img{height:42px !important;}
+}
+@media(min-width:841px) and (max-width:960px){
+  .wrap.nav-inner{padding:0 24px;}
+  .nav-links{gap:13px;}
+  .nav-links a,.nav-dd-btn{font-size:13px;}
+  .nav-proto{padding:7px 10px;}
+  .nav-cta{padding:8.5px 12px;}
+  .wordmark img{height:34px !important;}
+}
 .nav-burger{display:none;background:none;border:0;padding:8px;margin:-8px;cursor:pointer;color:#fff;}
 .nav-burger svg{display:block;}
 
@@ -201,13 +229,21 @@ h2.big{font-size:clamp(30px,4vw,44px);font-weight:700;margin-bottom:20px;}
   .cta{padding:96px 0;}
   .hero{padding:64px 0 56px;}
 }
-@media(max-width:760px){
+@media(max-width:840px){
   .nav-burger{display:block;}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(20,31,56,.35);flex-direction:column;align-items:stretch;gap:0;padding:6px 0 16px;}
   .nav-links.open{display:flex;}
   .nav-links a{padding:13px 24px;font-size:15px;}
   .nav-links a:hover{background:rgba(255,255,255,.08);}
   .nav-cta,.nav-proto{margin:10px 24px 0;text-align:center;}
+  /* phone menu: the drop-down becomes a labelled box with both links shown */
+  .nav-dd{margin:10px 24px 0;border:1.5px solid var(--amber);}
+  .nav-dd .nav-dd-btn{display:block;width:100%;margin:0;border:0;padding:11px 12px 2px;text-align:center;cursor:default;font-size:12px;letter-spacing:.14em;text-transform:uppercase;}
+  .nav-dd .nav-dd-btn:hover{background:none;}
+  .nav-dd-caret{display:none;}
+  .nav-dd-menu,.nav-dd:hover .nav-dd-menu{display:block;position:static;min-width:0;background:none;border:0;box-shadow:none;padding:0 0 6px;}
+  .nav-dd-menu::before{display:none;}
+  .nav-links .nav-dd-menu a{text-align:center;padding:10px 12px;white-space:normal;}
 }
 @media(max-width:640px){
   .blocks.blocks-four{grid-template-columns:1fr;}
