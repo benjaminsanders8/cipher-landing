@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct Contract Savings Simulator | Cipher Health Analytics</title>
+<meta name="description" content="See what a direct contract with a provider could save your plan.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cipherhealthanalytics.com/direct-contract-savings">
+<meta property="og:title" content="Direct Contract Savings Simulator | Cipher Health Analytics">
+<meta property="og:description" content="See what a direct contract with a provider could save your plan.">
+<meta property="og:image" content="https://cipherhealthanalytics.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Direct Contract Savings Simulator | Cipher Health Analytics">
+<meta name="twitter:description" content="See what a direct contract with a provider could save your plan.">
+<meta name="twitter:image" content="https://cipherhealthanalytics.com/assets/og-card.png">
+<link rel="icon" type="image/png" sizes="128x128" href="/assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+
+<style>
+  /* The simulator (direct-contract-simulator.html) renders inside an iframe so
+     its own layout and type stay isolated from the marketing styles. The frame
+     is same-origin, so the script below sizes it to the page's content. */
+  .demo-band{padding:0 0 72px;}
+  .demo-band iframe{display:block;width:100%;border:0;height:1400px;}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="/" aria-label="Cipher"><img src="assets/cipher-wordmark.png" alt="Cipher" style="height:52px;display:block;"></a>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/#autokey">The Product</a>
+      <a href="/#serve">Who We Serve</a>
+      <a href="/team">The Team</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-proto" href="/demo">See Cipher in Action</a>
+      <a class="nav-cta" href="#demo">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<div class="demo-band">
+  <iframe id="simFrame" src="/direct-contract-simulator" title="Direct contract savings simulator"></iframe>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="assets/cipher-mark.png" alt="Cipher" class="foot-mark">
+      <div class="foot-tag">Healthcare Analytics · Turning claims data into decisions.</div>
+      <a href="mailto:info@cipherhealthanalytics.com" style="margin-top:12px;">info@cipherhealthanalytics.com</a>
+      <a class="foot-soc" href="/contact#trust-center" aria-label="SOC 2 Type I audit completed — trust center"><img src="assets/soc2-type1-badge.svg" alt="SOC 2 Type I — Thoropass"></a>
+    </div>
+    <div>
+      <a href="/#autokey">The Product</a>
+      <a href="/#serve">Who We Serve</a>
+      <a href="/team">The Team</a>
+    </div>
+    <div>
+      <a href="/contact">Contact</a>
+      <a href="/demo">See Cipher in Action</a>
+      <a href="#demo">Book a Demo</a>
+    </div>
+  </div>
+</footer>
+
+<div class="dscrim" id="dscrim" onclick="closeDemo()"></div>
+<div class="dmodal" id="dmodal" role="dialog" aria-label="Book a demo">
+  <div class="dhead"><span>BOOK A DEMO</span><button class="dx" onclick="closeDemo()" aria-label="Close">×</button></div>
+  <div class="dbody">
+    <a class="btn btn-navy dwide" href="https://calendar.app.google/orMtDRpkcFJMM4xY7" target="_blank" rel="noopener">Book a meeting&nbsp;&nbsp;→</a>
+    <div class="dor"><span>or</span></div>
+    <label class="dlbl" for="demoMsg">Send us a note</label>
+    <textarea id="demoMsg" placeholder="Tell us about your plan, your book, or what you'd like to see…"></textarea>
+    <a class="btn btn-amber dwide" href="#" id="demoSend">Send email&nbsp;&nbsp;→</a>
+  </div>
+</div>
+<script>
+(function(){
+  function openDemo(e){ e.preventDefault(); var t = e.currentTarget && e.currentTarget.getAttribute && e.currentTarget.getAttribute('data-dtitle'); document.querySelector('#dmodal .dhead span').textContent = t || 'BOOK A DEMO'; document.getElementById('dscrim').classList.add('open'); document.getElementById('dmodal').classList.add('open'); }
+  window.closeDemo = function(){ document.getElementById('dscrim').classList.remove('open'); document.getElementById('dmodal').classList.remove('open'); };
+  document.querySelectorAll('a[href="#demo"]').forEach(function(a){ a.addEventListener('click', openDemo); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDemo(); });
+  var nb=document.querySelector('.nav-burger'), nl=document.getElementById('navLinks');
+  if(nb&&nl){
+    nb.addEventListener('click', function(){ var o=nl.classList.toggle('open'); nb.setAttribute('aria-expanded', o?'true':'false'); });
+    nl.addEventListener('click', function(e){ var t=e.target.closest&&e.target.closest('a'); if(t){ nl.classList.remove('open'); nb.setAttribute('aria-expanded','false'); } });
+  }
+  document.getElementById('demoSend').addEventListener('click', function(e){
+    e.preventDefault();
+    var t = document.getElementById('demoMsg').value.trim();
+    location.href = 'mailto:info@cipherhealthanalytics.com?subject=' + encodeURIComponent('Demo request — Cipher') + (t ? '&body=' + encodeURIComponent(t) : '');
+  });
+})();
+</script>
+<script>
+(function(){
+  /* Same-origin iframe integration: keep the frame as tall as the simulator's
+     content. The page re-renders when the vendor, distance or tab changes, so
+     a ResizeObserver on its body re-measures on every change. */
+  var f = document.getElementById('simFrame');
+  if(!f) return;
+  var wired = null;
+  function size(){
+    try{
+      var d = f.contentDocument;
+      // body.scrollHeight, NOT documentElement.scrollHeight: the latter is floored
+      // at the frame's current viewport height, so the frame could grow but never
+      // shrink back (e.g. after switching to a vendor with a shorter page).
+      if(d && d.body) f.style.height = d.body.scrollHeight + 'px';
+    }catch(e){}
+  }
+  function ready(){
+    var d;
+    try{ d = f.contentDocument; }catch(e){ return; }
+    if(!d || !d.body || wired === d) return;
+    wired = d;
+    size();
+    try{
+      // Escape must also close the booking modal while focus is inside the frame.
+      d.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDemo(); });
+      new ResizeObserver(size).observe(d.body);
+      // Backstop in case ResizeObserver is unavailable or misses a re-render.
+      d.addEventListener('click', function(){ setTimeout(size, 60); setTimeout(size, 500); });
+      d.addEventListener('change', function(){ setTimeout(size, 60); setTimeout(size, 500); });
+    }catch(e){ setInterval(size, 800); }
+  }
+  f.addEventListener('load', ready);
+  try{ if(f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentDocument.getElementById('contract')) ready(); }catch(e){}
+  window.addEventListener('resize', size);
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("5NRP9H7R59O1");</script>
+<script defer src="/bot-widget.js"></script>
+</body>
+</html>
