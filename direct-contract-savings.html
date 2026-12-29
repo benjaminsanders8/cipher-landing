@@ -122,11 +122,55 @@
       if(d && d.body) f.style.height = d.body.scrollHeight + 'px';
     }catch(e){}
   }
+  /* The simulator file is kept exactly as delivered. Its layout is built for a
+     desktop, so on a narrow screen the wrapper adds these few rules to the frame:
+     the vendor drop-down stops forcing the page wider than the screen, the
+     source buttons keep their labels on one line and wrap as a group, and the
+     tables drop their price bar so every figure fits without sideways scrolling. */
+  function phoneStyles(d){
+    if(d.getElementById('cipher-phone-styles')) return;
+    var st = d.createElement('style');
+    st.id = 'cipher-phone-styles';
+    st.textContent =
+      '@media (max-width:640px){' +
+        /* vendor drop-down: as wide as the screen, never wider */
+        'select{max-width:100%;}' +
+        '.pick{display:block;}' +
+        '#contract{display:block;width:100%;text-overflow:ellipsis;}' +
+        /* source buttons: labels on one line, the group wraps onto new rows */
+        '.controls{gap:10px 14px;}' +
+        '.ctl{flex-wrap:wrap;max-width:100%;}' +
+        '.chip{height:auto;min-height:30px;padding:5px 12px;white-space:nowrap;}' +
+        /* tables: drop the price bar (third column) and its legend so the
+           figures fit the screen; long column headings wrap */
+        '.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}' +
+        '.table-wrap thead th:nth-child(3),.table-wrap td.bar-cell{display:none;}' +
+        '.legend.top{display:none;}' +
+        '.table-wrap table{font-size:12px;}' +
+        '.table-wrap th{white-space:normal;line-height:1.3;vertical-align:bottom;font-size:9px;letter-spacing:.03em;}' +
+        /* headings keep whole words; in the name column only a word too long
+           for the column may break, so one long term cannot widen the table */
+        '.table-wrap th,.table-wrap td{overflow-wrap:break-word;}' +
+        '.table-wrap th:first-child,.table-wrap td:first-child{overflow-wrap:anywhere;min-width:88px;}' +
+        '.table-wrap .code{white-space:nowrap;}' +
+        '.table-wrap th,.table-wrap td{padding-left:4px;padding-right:4px;}' +
+        '.table-wrap th:first-child,.table-wrap td:first-child{padding-left:0;}' +
+      '}' +
+      /* the narrowest phones: slightly smaller table type so whole words still fit */
+      '@media (max-width:380px){' +
+        '.table-wrap table{font-size:11.5px;}' +
+        '.table-wrap th{font-size:8.5px;letter-spacing:0;}' +
+        '.table-wrap th:first-child,.table-wrap td:first-child{min-width:80px;}' +
+        '.table-wrap th,.table-wrap td{padding-left:3px;padding-right:3px;}' +
+      '}';
+    d.head.appendChild(st);
+  }
   function ready(){
     var d;
     try{ d = f.contentDocument; }catch(e){ return; }
     if(!d || !d.body || wired === d) return;
     wired = d;
+    phoneStyles(d);
     size();
     try{
       // Escape must also close the booking modal while focus is inside the frame.
