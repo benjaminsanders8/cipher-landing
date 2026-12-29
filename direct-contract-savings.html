@@ -29,6 +29,9 @@
      is same-origin, so the script below sizes it to the page's content. */
   .demo-band{padding:0 0 72px;}
   .demo-band iframe{display:block;width:100%;border:0;height:1400px;}
+  /* disclaimer strip, in the simulator's own quiet note style; it replaces the
+     shorter note inside the frame (hidden by the script below) */
+  .sim-note{margin:0;background:#f7f8f9;border-bottom:1px solid #D8DBE0;color:#4B5563;font-family:var(--sans);font-size:13px;line-height:1.5;padding:10px 24px;text-align:center;}
 </style>
 
 </head>
@@ -58,6 +61,7 @@
 </nav>
 
 <div class="demo-band">
+  <p class="sim-note">These analyses use a de-identified sample population and do not reflect the savings a plan should expect, as its population and utilization patterns will differ.</p>
   <iframe id="simFrame" src="/direct-contract-simulator" title="Direct contract savings simulator"></iframe>
 </div>
 
@@ -139,6 +143,9 @@
     var st = d.createElement('style');
     st.id = 'cipher-phone-styles';
     st.textContent =
+      /* the wrapper shows the full disclaimer above the frame, so the frame's
+         own one-line note would only repeat it */
+      '.proto-banner{display:none;}' +
       '@media (max-width:640px){' +
         /* vendor drop-down: as wide as the screen, never wider */
         'select{max-width:100%;}' +
